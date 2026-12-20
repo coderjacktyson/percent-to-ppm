@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percent to PPM Calculator</title>
+<style>body{font-family:Arial,sans-serif;max-width:640px;margin:40px auto;padding:0 20px;line-height:1.6;color:#17202a}label{display:block;font-weight:bold;margin-top:18px}input{width:100%;padding:10px;margin-top:6px;box-sizing:border-box}button{margin-top:16px;padding:10px 22px;background:#0969da;color:#fff;border:0;border-radius:6px;cursor:pointer}#result{font-size:1.3em;font-weight:bold;margin-top:20px}</style>
+</head>
+<body>
+<h1>Percent to PPM Calculator</h1>
+<p>Convert a percentage strength from a label or recipe into parts per million for dosing and dilution work with this <a href="https://percentagedecreasecalculator.com/percent-to-ppm/">percent to ppm calculator</a>. The formula is ppm = percentage × 10000, because 1% equals 10000 ppm.</p>
+<label for="percentage">Percentage (%)</label>
+<input id="percentage" type="number" step="any" placeholder="e.g. 0.5">
+<button type="button" onclick="calculate()">Calculate</button>
+<p id="result" aria-live="polite"></p>
+<script>
+function calculate(){
+  var value=parseFloat(document.getElementById('percentage').value);
+  var result=document.getElementById('result');
+  if(isNaN(value)){result.textContent='Please enter a percentage.';return;}
+  var ppm=value*10000;
+  result.textContent=value+'% = '+parseFloat(ppm.toFixed(10))+' ppm';
+}
+</script>
+</body>
+</html>
